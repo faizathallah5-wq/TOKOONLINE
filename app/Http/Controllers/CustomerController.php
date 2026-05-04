@@ -53,7 +53,7 @@ class CustomerController extends Controller
             }
 
             // Redirect ke halaman utama
-            return redirect()->intended('beranda');
+            return redirect()->return('beranda');
         } catch (\Exception $e) {
             // Redirect ke halaman utama jika terjadi kesalahan
             return redirect('/')->with('error', 'Terjadi kesalahan saat login dengan Google.');

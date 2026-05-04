@@ -14,11 +14,17 @@ class IsCustomer
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
-    {
-        if (auth()->check() && auth()->user()->role == 2) {
-            return $next($request);
-        }
-
-        return redirect('/auth/redirect')->with('msgError', 'Anda harus login sebagai customer');
+{
+    if (auth()->check() && auth()->user()->role == 2) {
+        return $next($request);
     }
+
+    // Sudah login tapi bukan customer
+    if (auth()->check()) {
+        return redirect()->route('beranda')->with('msgError', 'Anda bukan customer');
+    }
+
+    // Belum login sama sekali
+    return redirect()->route('auth.redirect')->with('msgError', 'Anda harus login sebagai customer');
+}
 }

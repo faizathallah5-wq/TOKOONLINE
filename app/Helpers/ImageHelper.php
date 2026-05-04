@@ -44,7 +44,7 @@ class ImageHelper
         switch ($extension) {
             case 'jpeg':
             case 'jpg':
-                imagejpeg($image, $destinationPath . '/' . $fileName);
+               imagejpeg($image, rtrim($destinationPath, '/\\') . DIRECTORY_SEPARATOR . $fileName);
                 break;
             case 'png':
                 imagepng($image, $destinationPath . '/' . $fileName);

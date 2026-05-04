@@ -72,6 +72,7 @@
                         <!-- Cart -->
                         <li class="header-cart dropdown default-dropdown">
                             <a class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                            <a href="{{ route('order.cart') }}" class="dropdown-toggle" aria-expanded="true">
                                 <div class="header-btns-icon">
                                     <i class="fa fa-shopping-cart"></i>
                                 </div>
@@ -99,7 +100,7 @@
                                 onclick="event.preventDefault(); document.getElementById('keluarapp').submit();"><i class="fa fa-power-off"></i> Keluar
                                 </a>
                                 <!-- form keluar app -->
-                                <form id="keluar-app" action="{{ route('customer.logout') }}" method="POST" class="d-none">
+                                <form id="keluarapp" action="{{ route('customer.logout') }}" method="POST" class="d-none">
                                     @csrf
                                 </form>
                                 <!-- form keluar app end -->
